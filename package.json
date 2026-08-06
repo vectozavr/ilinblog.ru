@@ -11,9 +11,7 @@
     "sync": "astro sync",
     "check": "astro check",
     "build": "astro build",
-    "test:redirects": "node infra/redirect-worker/worker.test.mjs",
-    "validate": "npm run build && tsx scripts/validate-archive.ts && npm run test:redirects",
-    "deploy:redirects": "npx --yes wrangler@4.119.0 deploy --config infra/redirect-worker/wrangler.jsonc",
+    "validate": "npm run build && tsx scripts/validate-archive.ts",
     "preview": "astro preview"
   },
   "dependencies": {

@@ -27,31 +27,25 @@ npm run check
 npm run validate
 ```
 
-`npm run validate` creates the production `dist/` directory, checks article
-metadata, dates, local routes and media references, and tests every historical
-URL redirect.
+`npm run validate` creates the production `dist/` directory and checks article
+metadata, dates, local routes and media references.
 
 ## Deployment
 
 Pushes to `main` are built and deployed through GitHub Actions and GitHub Pages.
-The GitHub Pages custom domain is `ilinblog.ru`.
+The Pages custom domain is `ilinblog.ru`; GitHub provides the HTTPS certificate
+and serves the archive directly, without a reverse proxy or application server.
 
-Cloudflare remains the authoritative DNS and HTTPS edge. The small Worker in
-`infra/redirect-worker/` runs in front of GitHub Pages and issues permanent 301
-redirects from historical URLs such as:
+The static compatibility page at `/article.php` recognizes historical URLs such
+as:
 
 ```text
 /article.php?id_article=63
 ```
 
-to the corresponding static article. Requests that are already using current
-archive URLs are passed through to GitHub Pages.
-
-Deploy the Worker after authenticating Wrangler:
-
-```bash
-npm run deploy:redirects
-```
+and sends the browser to the corresponding static article. Because GitHub Pages
+is a static host, this compatibility mechanism is a client-side redirect rather
+than an HTTP 301 response.
 
 ## Content migration
 

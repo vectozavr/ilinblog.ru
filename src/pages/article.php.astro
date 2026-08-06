@@ -1,0 +1,43 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import legacyUrlMap from '../data/legacy-url-map.json';
+import { withBase } from '../utils/archive';
+
+const articlePathsById: Record<string, string> = {};
+
+for (const [legacyUrl, destination] of Object.entries(legacyUrlMap)) {
+  const parsedUrl = new URL(legacyUrl, 'https://ilinblog.ru');
+  const articleId = parsedUrl.searchParams.get('id_article') ?? parsedUrl.searchParams.get('article_id');
+
+  if (articleId) articlePathsById[articleId] = withBase(destination);
+}
+---
+
+<BaseLayout
+  title="Переход к архивной статье"
+  description="Перенаправление со старого адреса статьи «Ильин Блога»."
+  canonicalPath=""
+  noindex
+>
+  <section class="about-page">
+    <h1>Переход к архивной статье</h1>
+    <p id="legacy-redirect-status">Определяем новый адрес публикации…</p>
+    <p><a href={withBase()}>Перейти к списку сохранившихся статей</a></p>
+  </section>
+
+  <script is:inline define:vars={{ articlePathsById }}>
+    const params = new URLSearchParams(window.location.search);
+    const rawArticleId = params.get('id_article') ?? params.get('article_id');
+    const articleId = rawArticleId?.replace(/^0+(?=\d)/, '');
+    const destination = articleId ? articlePathsById[articleId] : undefined;
+
+    if (destination) {
+      window.location.replace(destination);
+    } else {
+      const status = document.querySelector('#legacy-redirect-status');
+      if (status) {
+        status.textContent = 'Нам не удалось сопоставить этот старый адрес с сохранившейся статьёй.';
+      }
+    }
+  </script>
+</BaseLayout>
