@@ -1,0 +1,335 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="generator" content="Astro v7.1.6"><title>Пишем шутер от первого лица в консоли! Как работает псевдо-3d графика в играх? #1 — Ильин Блог</title><meta name="description" content="Как работает псевдо-3D графика в старых играх? Пишем на C++ консольную игру шутер от первого лица, используя метод «бросания лучей» (Ray casting). Кстати, у меня есть замечательная школа математики для программистов…"><meta name="robots" content="index, follow"><link rel="canonical" href="https://ilinblog.ru/articles/pishem-shuter-ot-pervogo-litsa-v-konsoli-kak-rabotaet-psevdo-3d-grafika-v-igrah-1/"><link rel="icon" type="image/png" href="/archive-media/site/pageicone-16x16.png"><meta property="og:type" content="website"><meta property="og:site_name" content="Ильин Блог"><meta property="og:locale" content="ru_RU"><meta property="og:title" content="Пишем шутер от первого лица в консоли! Как работает псевдо-3d графика в играх? #1 — Ильин Блог"><meta property="og:description" content="Как работает псевдо-3D графика в старых играх? Пишем на C++ консольную игру шутер от первого лица, используя метод «бросания лучей» (Ray casting). Кстати, у меня есть замечательная школа математики для программистов…"><meta property="og:url" content="https://ilinblog.ru/articles/pishem-shuter-ot-pervogo-litsa-v-konsoli-kak-rabotaet-psevdo-3d-grafika-v-igrah-1/"><meta property="og:image" content="https://ilinblog.ru/archive-media/thumbnails/bdw4M9_zoB.png"><meta name="twitter:card" content="summary_large_image"><style>@font-face{font-family:'Anders';src:url('/archive-media/site/fonts/Anders.ttf') format('truetype');font-display:swap;font-style:normal;font-weight:400;}</style><link rel="stylesheet" href="/_astro/BaseLayout.expTWSyY.css"></head><body><a class="skip-link" href="#main-content">К основному содержимому</a><header class="site-header"><div class="site-header__inner"><a class="site-logo" href="/" aria-label="Ильин Блог — главная архива">ilinblog</a><nav class="site-nav" aria-label="Основная навигация"><a class="site-nav__publications" href="/publications/">Мои научные работы до 2022 года</a><a class="site-nav__about" href="/about/">О блоге</a></nav></div></header><div class="site-shell"><main id="main-content"><aside class="archive-notice" aria-label="Архивное уведомление"><span class="archive-notice__eyebrow">Архивная версия</span><p>Это архивная версия моего старого сайта «Ильин Блог». Актуальная информация обо мне — на <a href="https://ivanilin.org/">ivanilin.org</a>.</p></aside><article class="article-page"><header class="article-page__header"><a class="article-page__back" href="/">← Ко всем статьям</a><h1>Пишем шутер от первого лица в консоли! Как работает псевдо-3d графика в играх? #1</h1><dl class="article-meta"><div><dt>Автор</dt><dd>Ivan Ilin</dd></div><div><dt>Дата</dt><dd><svg class="article-meta__icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M8 3v4M16 3v4M3 10h18"></path></svg><time datetime="2019-01-25">25-01-2019 в 23:27</time></dd></div><div><dt>Категория</dt><dd><svg class="article-meta__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13"></path><circle cx="3.5" cy="6" r="1"></circle><circle cx="3.5" cy="12" r="1"></circle><circle cx="3.5" cy="18" r="1"></circle></svg><a href="/category/programmirovanie/">Программирование</a></dd></div><div><dt>Просмотры</dt><dd><svg class="article-meta__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"></path><circle cx="12" cy="12" r="3"></circle></svg>102 120</dd></div></dl></header><div class="article-body" lang="ru"><a class="article-cover" href="/archive-media/thumbnails/bdw4M9_zoB.png" target="_blank" rel="noreferrer"><img src="/archive-media/thumbnails/bdw4M9_zoB.png" alt="" decoding="async"></a><p>Как работает псевдо-3D графика в старых играх? Пишем на C++ консольную игру шутер от первого лица, используя метод «бросания лучей» (Ray casting).</p>
+<p>Кстати, у меня есть замечательная школа математики для программистов – <a href="https://vectozavr.ru/">Академия вектозавров</a>. Первую, бесплатную, главу пройти обязательно всем! :)</p>
+<p>Сегодня я расскажу о том, как можно написать шутер от первого лица, используя псевдо-3D графику. Такая графика повсеместно использовалась в старых игрушках типа <a href="https://ru.wikipedia.org/wiki/Wolfenstein_3D" title="Wolfenstein 3D">Wolfenstein 3D</a>, <a href="https://ru.wikipedia.org/wiki/Doom_(%D0%B8%D0%B3%D1%80%D0%B0,_1993)" title="Doom">Doom</a>, <a href="https://ru.wikipedia.org/wiki/Doom_II:_Hell_on_Earth" title="Doom II">Doom II</a> и др.<br>
+Вдохновлением для написания данной статьи стал видеоролик <a href="https://www.youtube.com/watch?v=xW8skO7MFYw" title="Code-It-Yourself! First Person Shooter (Quick and Simple C++)">Code-It-Yourself! First Person Shooter (Quick and Simple C++)</a> с YouTube канала <a href="https://www.youtube.com/channel/UC-yuWVUplUJZvieEligKBkA" title="javidx9">OneLoneCoder</a>. Мне настолько понравилась идея и простота её реализации, что я просто не мог сдержаться, чтобы не рассказать о ней!<br>
+<a href="https://www.youtube.com/channel/UCq95P8i1jJLLegYcm0Y2YTw?view_as=subscriber" title="ilinblog">На моём YouTube канале</a> есть видео с наглядными объяснениями этой темы:</p>
+<div class="legacy-embed"><iframe title="Встроенное видео из оригинальной статьи" loading="lazy" width="560" height="315" src="https://www.youtube.com/embed/Q9zkiOClyEo" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+<p>Как выглядела Wolfenstein 3D:</p>
+<p><a href="/archive-media/articles/gifs/pseudo3d1/Wolfenstein3D.gif"><br>
+<img src="/archive-media/articles/gifs/pseudo3d1/Wolfenstein3D.gif" alt="" loading="lazy" decoding="async"><br>
+</a></p>
+<p>А вот, что мы получим в итоге:</p>
+<p><a href="/archive-media/articles/gifs/pseudo3d1/result1.gif"><br>
+<img src="/archive-media/articles/gifs/pseudo3d1/result1.gif" alt="" loading="lazy" decoding="async"><br>
+</a></p>
+<p>Можно ожидать, что для написания чего то подобного понадобятся тысячи строчек кода и недели работы, <strong>но эта программа содержит всего 180 строчек кода!</strong><br>
+Я не буду много останавливаться на коде и углубляться в детали программирования, а только попытаюсь объяснить основную идею и показать результаты. <a href="https://github.com/OneLoneCoder/CommandLineFPS" title="OneLoneCoder/CommandLineFPS">На GitHub’e автора кода</a> есть все исходники.</p>
+<h2 id="вывод-в-консоль">Вывод в консоль</h2>
+<p>Начнём с того, что просто создадим необходимые переменные:</p>
+<pre class="brush: js">int nScreenWidth = 120; // Ширина консольного окна
+int nScreenHeight = 40; // Высота консольного окна
+
+float fPlayerX = 1.0f; // Координата игрока по оси X
+float fPlayerY = 1.0f; // Координата игрока по оси Y
+float fPlayerA = 0.0f; // Направление игрока
+
+int nMapHeight = 16; // Высота игрового поля
+int nMapWidth = 16;	 // Ширина игрового поля
+
+float fFOV = 3.14159 / 3; // Угол обзора (поле видимости)
+float fDepth = 30.0f;	  // Максимальная дистанция обзора
+</pre>
+<p>Для вывода текста на экран мы не будем использовать стандартную функцию cout, ведь она слишком медленная. Вместо этого будет использоваться следующая конструкция:</p>
+<pre class="brush: js">wchar_t *screen = new wchar_t[nScreenWidth*nScreenHeight + 1]; // Массив для записи в буфер
+HANDLE hConsole = CreateConsoleScreenBuffer(GENERIC_READ | GENERIC_WRITE, 0, NULL, CONSOLE_TEXTMODE_BUFFER, NULL); // Буфер экрана
+SetConsoleActiveScreenBuffer(hConsole); // Настройка консоли
+DWORD dwBytesWritten = 0; // Для дебага
+
+screen[nScreenWidth * nScreenHeight] = '\0';  // Последний символ - окончание строки
+WriteConsoleOutputCharacter(hConsole, screen, nScreenWidth * nScreenHeight, { 0, 0 }, &#x26;dwBytesWritten); // Запись в буфер
+</pre>
+<p>Это просто метод вывода, поэтому на нем сильно не останавливаемся.<br>
+Теперь все готово к написанию кода. Игровую карту мы будем хранить в виде двумерного массива. Решётка будет означать стену, а точка - пустое пространство:</p>
+<pre class="brush: js">wstring map; // Строковый массив
+map += L"################";
+map += L"#..............#";
+map += L"#..............#";
+map += L"#..............#";
+map += L"#..............#";
+map += L"#..............#";
+map += L"#..............#";
+map += L"#..............#";
+map += L"#..............#";
+map += L"#..............#";
+map += L"#..............#";
+map += L"#..............#";
+map += L"#..............#";
+map += L"#..............#";
+map += L"#..............#";
+map += L"################";
+</pre>
+<p>Вдумчивый читатель может заметить, что это же никакое не 3D, и будет абсолютно прав. Третьего измерения не будет, но мы создадим его иллюзию.</p>
+<p>Вернёмся к написанию алгоритма. Игровой цикл и вся заготовка будет выглядеть так:</p>
+<pre class="brush: js">using namespace std;
+#include &#x3C;iostream>
+#include &#x3C;Windows.h>
+
+int nScreenWidth = 120; // Ширина консольного окна
+int nScreenHeight = 40; // Высота консольного окна
+
+float fPlayerX = 1.0f; // Координата игрока по оси X
+float fPlayerY = 1.0f; // Координата игрока по оси Y
+float fPlayerA = 0.0f; // Направление игрока
+
+int nMapHeight = 16; // Высота игрового поля
+int nMapWidth = 16;	 // Ширина игрового поля
+
+float fFOV = 3.14159 / 3; // Угол обзора (поле видимости)
+float fDepth = 30.0f;	  // Максимальная дистанция обзора
+
+int main()
+{
+	wchar_t *screen = new wchar_t[nScreenWidth*nScreenHeight + 1]; // Массив для записи в буфер
+	HANDLE hConsole = CreateConsoleScreenBuffer(GENERIC_READ | GENERIC_WRITE, 0, NULL, CONSOLE_TEXTMODE_BUFFER, NULL); // Буфер экрана
+	SetConsoleActiveScreenBuffer(hConsole); // Настройка консоли
+	DWORD dwBytesWritten = 0; // Для дебага
+
+	wstring map; // Строковый массив
+	map += L"################";
+	map += L"#..............#";
+	map += L"#..............#";
+	map += L"#..............#";
+	map += L"#..............#";
+	map += L"#..............#";
+	map += L"#..............#";
+	map += L"#..............#";
+	map += L"#..............#";
+	map += L"#..............#";
+	map += L"#..............#";
+	map += L"#..............#";
+	map += L"#..............#";
+	map += L"#..............#";
+	map += L"#..............#";
+	map += L"################";
+
+	while (1) // Игровой цикл
+	{
+		// Повторяющиеся действия
+	}
+	return 0;
+}
+</pre>
+<p>Мы будем строить изображение в два цикла, изменяя во внешнем цикле координату по <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi></mrow><annotation encoding="application/x-tex">X</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0785em;">X</span></span></span></span>, а во внутреннем - по <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Y</mi></mrow><annotation encoding="application/x-tex">Y</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.2222em;">Y</span></span></span></span>.<br>
+Напомню, что в консоли, как и полагается, вывод текста происходит слева направо с переносом вниз. Так что координатная сетка будет выглядеть следующим образом:</p>
+<p><a href="/archive-media/remote/articles/066c52618763d587077a.jpg"><br>
+<img src="/archive-media/remote/articles/066c52618763d587077a.jpg" alt="" loading="lazy" decoding="async"><br>
+</a></p>
+<h2 id="управление">Управление</h2>
+<p>У нас будут две степени свободы: движение вперёд-назад и поворот.<br>
+Реализовать изменение этих параметров не составляет никакого труда:</p>
+<pre class="brush: js">auto tp1 = chrono::system_clock::now(); // Переменные для подсчета
+auto tp2 = chrono::system_clock::now(); // пройденного времени
+
+while (1) // Игровой цикл
+{
+	tp2 = chrono::system_clock::now();
+	chrono::duration &#x3C;float> elapsedTime = tp2 - tp1;
+	tp1 = tp2;
+	float fElapsedTime = elapsedTime.count();
+
+	if (GetAsyncKeyState((unsigned short)'A') &#x26; 0x8000)
+		fPlayerA -= (1.5f) * fElapsedTime; // Клавишей "A" поворачиваем по часовой стрелке
+
+	if (GetAsyncKeyState((unsigned short)'D') &#x26; 0x8000)
+		fPlayerA += (1.5f) * fElapsedTime; // Клавишей "D" поворачиваем против часовой стрелки
+
+	if (GetAsyncKeyState((unsigned short)'W') &#x26; 0x8000) // Клавишей "W" идём вперёд
+	{
+		fPlayerX += sinf(fPlayerA) * 5.0f * fElapsedTime;
+		fPlayerY += cosf(fPlayerA) * 5.0f * fElapsedTime;
+
+		if (map[(int)fPlayerY*nMapWidth + (int)fPlayerX] == '#') { // Если столкнулись со стеной, но откатываем шаг
+			fPlayerX -= sinf(fPlayerA) * 5.0f * fElapsedTime;
+			fPlayerY -= cosf(fPlayerA) * 5.0f * fElapsedTime;
+		}
+	}
+
+	if (GetAsyncKeyState((unsigned short)'S') &#x26; 0x8000) // Клавишей "S" идём назад
+	{
+		fPlayerX -= sinf(fPlayerA) * 5.0f * fElapsedTime;
+		fPlayerY -= cosf(fPlayerA) * 5.0f * fElapsedTime;
+		if (map[(int)fPlayerY*nMapWidth + (int)fPlayerX] == '#') { // Если столкнулись со стеной, но откатываем шаг
+			fPlayerX += sinf(fPlayerA) * 5.0f * fElapsedTime;
+				fPlayerY += cosf(fPlayerA) * 5.0f * fElapsedTime;
+		}
+	}
+
+	// Повторяющиеся действия
+}
+</pre>
+<h2 id="ray-casting">Ray casting</h2>
+<p>Мы будем строить изображение в два цикла, изменяя во внешнем цикле координату по <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi></mrow><annotation encoding="application/x-tex">X</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0785em;">X</span></span></span></span>, а во внутреннем - по <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Y</mi></mrow><annotation encoding="application/x-tex">Y</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.2222em;">Y</span></span></span></span>.<br>
+Для того, чтобы построить часть изображения - вертикальную полоску на экране, нужно найти расстояние от наблюдателя до предмета, который попадет в эту полоску.<br>
+У наблюдателя есть некоторый угол обзора <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>θ</mi></mrow><annotation encoding="application/x-tex">\theta</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">θ</span></span></span></span>, в который могут попасть предметы. Расстояние до них мы и будем пытаться найти:</p>
+<p><a href="/archive-media/remote/articles/5ce3d74db851c2d67b3e.jpg"><br>
+<img src="/archive-media/remote/articles/5ce3d74db851c2d67b3e.jpg" alt="" loading="lazy" decoding="async"><br>
+</a></p>
+<p>Расстояние до стены будем искать итерационно: в начале мы имеем направление в котором хотим проверить наличие препятствия, после этого мы циклично, небольшими шагами идем в этом направлении. В конце концов возможно два результата: либо луч столкнулся с препятствием, либо он отправился в бесконечное путешествие.</p>
+<p><a href="/archive-media/remote/articles/1b095222b74827389b9c.jpg"><br>
+<img src="/archive-media/remote/articles/1b095222b74827389b9c.jpg" alt="" loading="lazy" decoding="async"><br>
+</a></p>
+<p>Чтобы не попадать в бесконечный цикл нужно ограничить радиус видимости. Если стенка не попала в радиус видимости, то мы будем воспринимать это как отсутствие препятствия в данном направлении.</p>
+<p>Чем дальше находится стенка, тем меньше места она должна занимать на экране и тем больше места будут занимать небо и земля.<br>
+Такой метод определения расстояния до предмета в заданном направлении называется <a href="https://ru.wikipedia.org/wiki/Ray_casting" title="Ray casting">методом «бросания лучей» (Ray casting)</a>.<br>
+В статье на Википедии есть иллюстрация применения такого метода:</p>
+<p><a href="/archive-media/remote/articles/30f60dd345c19470f853.gif"><br>
+<img src="/archive-media/remote/articles/30f60dd345c19470f853.gif" alt="" loading="lazy" decoding="async"><br>
+</a></p>
+<p>Для построения изображения наблюдатель пускает лучи с некоторым шагом, проходя по всему углу обзора. Направление луча для построения конкретной полоски на экране находится исходя из того, что за весь проход по оси <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi></mrow><annotation encoding="application/x-tex">X</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0785em;">X</span></span></span></span> экрана нужно полностью пройти угол обзора <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>θ</mi></mrow><annotation encoding="application/x-tex">\theta</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">θ</span></span></span></span>. Угол обзора - это то, что помещается в ширину экрана:</p>
+<pre class="brush: js">for (int x = 0; x &#x3C; nScreenWidth; x++) // Проходим по всем X
+{
+	float fRayAngle = (fPlayerA - fFOV/2.0f) + ((float)x / (float)nScreenWidth) * fFOV; // Направление луча
+	// Находим расстояние до стенки в направлении fRayAngle
+
+	float fDistanceToWall = 0.0f; // Расстояние до препятствия в направлении fRayAngle
+	bool bHitWall = false; // Достигнул ли луч стенку
+
+	float fEyeX = sinf(fRayAngle); // Координаты единичного вектора fRayAngle
+	float fEyeY = cosf(fRayAngle);
+
+	while (!bHitWall &#x26;&#x26; fDistanceToWall &#x3C; fDepth) // Пока не столкнулись со стеной
+	{											// Или не вышли за радиус видимости
+		fDistanceToWall += 0.1f;
+
+		int nTestX = (int)(fPlayerX + fEyeX*fDistanceToWall); // Точка на игровом поле
+		int nTestY = (int)(fPlayerY + fEyeY*fDistanceToWall); // в которую попал луч
+
+		if (nTestX &#x3C; 0 || nTestX >= nMapWidth || nTestY &#x3C; 0 || nTestY >= nMapHeight)
+		{ // Если мы вышли за зону
+			bHitWall = true;
+			fDistanceToWall = fDepth;
+		}
+		else if (map[nTestY*nMapWidth + nTestX] == '#')
+			bHitWall = true;
+
+	for (int y = 0; y &#x3C; nScreenHeight; y++) // При заданном X проходим по всем Y
+	{
+		// В этом цикле рисуется вертикальная полоска
+	}
+}
+</pre>
+<p>По сути, у нас теперь есть все для того, чтобы создать иллюзию 3D. Имея расстояние <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi></mrow><annotation encoding="application/x-tex">d</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal">d</span></span></span></span> до стенки в данном направлении, мы можем вычислить её высоту относительно экрана. Как это сделать? Нужно понять как изменяется относительная высота объектов при изменении расстояния до них:</p>
+<p><a href="/archive-media/remote/articles/cf8da0c3eab189606169.jpg"><br>
+<img src="/archive-media/remote/articles/cf8da0c3eab189606169.jpg" alt="" loading="lazy" decoding="async"><br>
+</a></p>
+<p>Из подобия треугольников сразу получаем зависимость относительной высоты кота от расстояния до него. Мы строим проекцию в точку (глаз), при которой мы получаем <a href="https://ru.wikipedia.org/wiki/%D0%9F%D0%B5%D1%80%D1%81%D0%BF%D0%B5%D0%BA%D1%82%D0%B8%D0%B2%D0%B0" title="Перспектива">перспективу</a>:</p>
+<p><a href="/archive-media/remote/articles/e89528a093a2aed45245.jpg"><br>
+<img src="/archive-media/remote/articles/e89528a093a2aed45245.jpg" alt="" loading="lazy" decoding="async"><br>
+</a></p>
+<p>Видно, что если расстояние <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi></mrow><annotation encoding="application/x-tex">d</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal">d</span></span></span></span> равно <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>d</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup></mrow><annotation encoding="application/x-tex">d'</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7519em;"></span><span class="mord"><span class="mord mathnormal">d</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7519em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">′</span></span></span></span></span></span></span></span></span></span></span></span>, высота кота относительно экрана равна его “настоящей” высоте. То есть расстояние <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>d</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup></mrow><annotation encoding="application/x-tex">d'</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7519em;"></span><span class="mord"><span class="mord mathnormal">d</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7519em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">′</span></span></span></span></span></span></span></span></span></span></span></span>, на котором находится экран от наблюдателя - это расстояние на котором размеры объектов не искажаются.<br>
+Для отрисовки полоски нужно задать две координаты по Y: первая - это координата, где начинается стенка и заканчивается небо (идем сверху вниз и сначала прорисовываем небо), а вторая указывает, где заканчивается стенка и начинается пол.<br>
+Сделаем эти две точки симметричными относительно центра по высоте, задав их следующими формулами:</p>
+<span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>y</mi><mn>1</mn></msub><mo>=</mo><mfrac><msup><mi>h</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mn>2</mn></mfrac><mrow><mo fence="true">(</mo><mn>1</mn><mo>−</mo><mfrac><mn>1</mn><mi>d</mi></mfrac><mo fence="true">)</mo></mrow><mspace width="2em"></mspace><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">y_1 = \frac{h'}{2}\left(1-\frac{1}{d}\right) \qquad (1)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.4em;vertical-align:-0.95em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.4289em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">2</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal">h</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7519em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">′</span></span></span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;"><span class="delimsizing size3">(</span></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">d</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mclose delimcenter" style="top:0em;"><span class="delimsizing size3">)</span></span></span><span class="mspace" style="margin-right:2em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mopen">(</span><span class="mord">1</span><span class="mclose">)</span></span></span></span></span>
+<span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>y</mi><mn>2</mn></msub><mo>=</mo><mfrac><msup><mi>h</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mn>2</mn></mfrac><mrow><mo fence="true">(</mo><mn>1</mn><mo>+</mo><mfrac><mn>1</mn><mi>d</mi></mfrac><mo fence="true">)</mo></mrow><mspace width="2em"></mspace><mo stretchy="false">(</mo><mn>2</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">y_2 = \frac{h'}{2}\left(1+\frac{1}{d}\right) \qquad (2)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.4em;vertical-align:-0.95em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.4289em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">2</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal">h</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7519em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">′</span></span></span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;"><span class="delimsizing size3">(</span></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">d</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mclose delimcenter" style="top:0em;"><span class="delimsizing size3">)</span></span></span><span class="mspace" style="margin-right:2em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mopen">(</span><span class="mord">2</span><span class="mclose">)</span></span></span></span></span>
+<p>Видно, что если расстояние <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi></mrow><annotation encoding="application/x-tex">d</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal">d</span></span></span></span> до стенки становится большим, то эти точки сходятся в центр и высота полоски становится маленькой. То есть небо и пол занимают почти все место.<br>
+Если расстояние становится маленьким, то эти точки уходят вниз и полоска увеличивается. Легко убедиться, что формулы (1) и (2) задают размер стенки, как и положено, обратно пропорциональным расстоянию до неё. Действительно:</p>
+<span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msup><mi>b</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo>=</mo><msup><mi>h</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo>−</mo><mn>2</mn><mfrac><msup><mi>h</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mn>2</mn></mfrac><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mfrac><mn>1</mn><mi>d</mi></mfrac><mo stretchy="false">)</mo><mo>=</mo><mfrac><msup><mi>h</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mi>d</mi></mfrac></mrow><annotation encoding="application/x-tex">b'=h' - 2\frac{h'}{2}(1-\frac{1}{d}) = \frac{h'}{d}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8019em;"></span><span class="mord"><span class="mord mathnormal">b</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8019em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">′</span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8852em;vertical-align:-0.0833em;"></span><span class="mord"><span class="mord mathnormal">h</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8019em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">′</span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:2.1149em;vertical-align:-0.686em;"></span><span class="mord">2</span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.4289em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">2</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal">h</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7519em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">′</span></span></span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mopen">(</span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:2.0074em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">d</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.1149em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.4289em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">d</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal">h</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7519em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">′</span></span></span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span>
+<p>То есть размер стенки в данном случае равен размеру экрана, а экран расположен на расстоянии 1 метр от наблюдателя.</p>
+<p><a href="/archive-media/remote/articles/ec7d876e54edca536f70.jpg"><br>
+<img src="/archive-media/remote/articles/ec7d876e54edca536f70.jpg" alt="" loading="lazy" decoding="async"><br>
+</a></p>
+<p><strong>Резюмируя происходящее:</strong> для отрисовки изображения мы пускаем лучи от наблюдателя в пределах угла обзора. В направлении каждого такого луча, идя маленькими шагами, считаем расстояние до ближайшего препятствия. Теперь на экране мы рисуем много вертикальных полосок разной высоты. Высоту этой полоски задаём таким образом, чтобы она была пропорциональна расстоянию до стенки в соответствующем направлении. На выходе получаем эффект третьего измерения:</p>
+<p><a href="/archive-media/remote/articles/3b4a01ae3a584aa957a4.jpg"><br>
+<img src="/archive-media/remote/articles/3b4a01ae3a584aa957a4.jpg" alt="" loading="lazy" decoding="async"><br>
+</a></p>
+<p>Теперь подробно разберём, как реализовать это:</p>
+<pre class="brush: js">for (int x = 0; x &#x3C; nScreenWidth; x++)  // Проходим по всем X
+{
+	float fRayAngle = (fPlayerA - fFOV/2.0f) + ((float)x / (float)nScreenWidth) * fFOV; // Направление луча
+
+	float fDistanceToWall = 0.0f; // Расстояние до препятствия в направлении fRayAngle
+	bool bHitWall = false; // Достигнул ли луч стенку
+
+	float fEyeX = sinf(fRayAngle); // Координаты единичного вектора fRayAngle
+	float fEyeY = cosf(fRayAngle);
+
+	while (!bHitWall &#x26;&#x26; fDistanceToWall &#x3C; fDepth) // Пока не столкнулись со стеной
+	{											       // Или не вышли за радиус видимости
+		fDistanceToWall += 0.1f;
+
+		int nTestX = (int)(fPlayerX + fEyeX*fDistanceToWall); // Точка на игровом поле
+		int nTestY = (int)(fPlayerY + fEyeY*fDistanceToWall); // в которую попал луч
+
+		if (nTestX &#x3C; 0 || nTestX >= nMapWidth || nTestY &#x3C; 0 || nTestY >= nMapHeight)
+		{ // Если мы вышли за карту, то дальше смотреть нет смысла - фиксируем соударение на расстоянии видимости
+			bHitWall = true;
+			fDistanceToWall = fDepth;
+		}
+		else if (map[nTestY*nMapWidth + nTestX] == '#')
+		{ // Если встретили стену, то заканчиваем цикл
+			bHitWall = true;
+		}
+	}
+
+	//Вычисляем координаты начала и конца стенки по формулам (1) и (2)
+	int nCeiling = (float)(nScreenHeight/2.0) - nScreenHeight / ((float)fDistanceToWall);
+	int nFloor = nScreenHeight - nCeiling;
+
+	short nShade;
+
+	if (fDistanceToWall &#x3C;= fDepth / 3.0f)		nShade = 0x2588; // Если стенка близко, то рисуем
+	else if (fDistanceToWall &#x3C; fDepth / 2.0f)	nShade = 0x2593; // светлую полоску
+	else if (fDistanceToWall &#x3C; fDepth / 1.5f)	nShade = 0x2592; // Для отдалённых участков
+	else if (fDistanceToWall &#x3C; fDepth)			nShade = 0x2591; // рисуем более темную
+	else										 nShade = ' ';
+
+	for (int y = 0; y &#x3C; nScreenHeight; y++)
+	{
+		if (y &#x3C;= nCeiling)
+			screen[y*nScreenWidth + x] = ' ';
+		else if(y > nCeiling &#x26;&#x26; y &#x3C;= nFloor)
+			screen[y*nScreenWidth + x] = nShade;
+		else
+		{
+			// То же самое с полом - более близкие части рисуем более заметными символами
+			float b = 1.0f - ((float)y - nScreenHeight / 2.0) / ((float)nScreenHeight / 2.0);
+			if (b &#x3C; 0.25)		nShade = '#';
+			else if (b &#x3C; 0.5)	nShade = 'x';
+			else if (b &#x3C; 0.75)	nShade = '~';
+			else if (b &#x3C; 0.9)	nShade = '-';
+			else				 nShade = ' ';
+
+			screen[y*nScreenWidth + x] = nShade;
+		}
+	}
+}
+</pre>
+<p>На выходе получается достаточно красиво:</p>
+<p><a href="/archive-media/articles/gifs/pseudo3d1/result2.gif"><br>
+<img src="/archive-media/articles/gifs/pseudo3d1/result2.gif" alt="" loading="lazy" decoding="async"><br>
+</a></p>
+<h2 id="отображение-рёбер">Отображение рёбер</h2>
+<p>Выглядит наша программа уже неплохо, но ориентироваться по карте всё равно тяжело. Хорошо бы добавить отображение рёбер стен.<br>
+Но как мы поймем, что смотрим именно на ребро? Если мы определили, что произошло столкновение со стеной, то мы сразу же можем (точно) определить её местоположение, а значит и местоположение её четырёх рёбер.<br>
+То есть у нас есть четыре вектора, которые направлены от наблюдателя точно в рёбра стенки. Если угол между испускаемым лучом и одним из этих векторов становится маленьким, то мы будем воспринимать эту часть стенки за ребро и рисовать её другим символом:</p>
+<p><a href="/archive-media/remote/articles/cd5274919812314f989f.jpg"><br>
+<img src="/archive-media/remote/articles/cd5274919812314f989f.jpg" alt="" loading="lazy" decoding="async"><br>
+</a></p>
+<p>Минимальный угол между двумя единичными векторами достигается при их максимальном скалярном произведении. Мы будем искать скалярное произведение между единичным вектором направления и единичными векторами, ведущими в рёбра стенки:</p>
+<pre class="brush: js">vector &#x3C;pair &#x3C;float, float>> p;
+
+for (int tx = 0; tx &#x3C; 2; tx++)
+	for (int ty = 0; ty &#x3C; 2; ty++) // Проходим по всем 4м рёбрам
+	{
+		float vx = (float)nTestX + tx - fPlayerX; // Координаты вектора,
+		float vy = (float)nTestY + ty - fPlayerY; // ведущего из наблюдателя в ребро
+		float d = sqrt(vx*vx + vy*vy); // Модуль этого вектора
+		float dot = (fEyeX*vx / d) + (fEyeY*vy / d); // Скалярное произведение (единичных векторов)
+		p.push_back(make_pair(d, dot)); // Сохраняем результат в массив
+	}
+// Мы будем выводить два ближайших ребра, поэтому сортируем их по модулю вектора ребра
+sort(p.begin(), p.end(), [](const pair &#x3C;float, float> &#x26;left, const pair &#x3C;float, float> &#x26;right) {return left.first &#x3C; right.first; });
+
+float fBound = 0.005; // Угол, при котором начинаем различать ребро.
+if (acos(p.at(0).second) &#x3C; fBound) bBoundary = true;
+if (acos(p.at(1).second) &#x3C; fBound) bBoundary = true;
+</pre>
+<p>Если флаг bBoundary принимает значение true, то мы печатаем вертикальную черту вместо стенки.<br>
+Теперь мы можем видеть границы стен:</p>
+<p><a href="/archive-media/articles/gifs/pseudo3d1/result3.gif"><br>
+<img src="/archive-media/articles/gifs/pseudo3d1/result3.gif" alt="" loading="lazy" decoding="async"><br>
+</a></p>
+<p>Получилась вполне себе сносная бродилка времен 90x.<br>
+Исходники, как я уже говорил выше, вы можете найти <a href="https://github.com/OneLoneCoder/CommandLineFPS" title="OneLoneCoder/CommandLineFPS">на GitHub’e автора кода.</a><br>
+Если данная статья вам понравилась, то поделитесь ею с друзьями или оставьте комментарий - мне будет очень приятно С:<br>
+Скорее всего я напишу вторую часть, в которой расскажу о том, как можно сильно улучшить данный результат и сделать настоящий шутер!</p></div><footer class="article-page__footer"><a href="/">← Вернуться к архиву</a><span>Оригинальный адрес: <code>/article.php?id_article=49</code></span></footer></article></main><footer class="site-footer"><p>Статический архив сайта «Ильин Блог» · материалы 2017—2022 годов<br>Оригинальные публикации сохранены без редакторской модернизации.</p></footer></div></body></html>
