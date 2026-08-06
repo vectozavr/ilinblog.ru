@@ -1,0 +1,206 @@
+{
+  "news": [
+    {
+      "id": 2,
+      "title": "Обновления",
+      "content": "С недавнего времени появилась возможность создавать свои собственные публикации, которые будут отображаться на странице пользователя. Авторы будут иметь возможность создавать посты на главную страницу сайта.",
+      "date": "30.08.17"
+    },
+    {
+      "id": 3,
+      "title": "Информация о пользователях",
+      "content": "Расширена функциональность страницы пользователей, теперь можно добавить статус и личную информацию.",
+      "date": "28.10.17"
+    },
+    {
+      "id": 4,
+      "title": "Обновления",
+      "content": "Добавлена возможность добавления математических формул в статьи посредством языка latex. Пример использования тут.\nТакже добавлена возможность редактирования статей.",
+      "date": "19.01.18"
+    },
+    {
+      "id": 6,
+      "title": "Обновления",
+      "content": "Добавлена возможность комментировать статьи. Сайт адаптирован под мобильные устройства.",
+      "date": "21.08.18"
+    },
+    {
+      "id": 7,
+      "title": "Для будущих авторов",
+      "content": "Если вы хотите стать автором статей на сайте и получить подтвержденный аккаунт, то обращайтесь на почту! support@ilinblog.ru",
+      "date": "12.10.18"
+    },
+    {
+      "id": 8,
+      "title": "Мои курсовые",
+      "content": "Выложил мои курсовые в открытый доступ. Теперь они отображаются в колонке слева под новостями.",
+      "date": "30.11.2019"
+    }
+  ],
+  "research": [
+    {
+      "id": 1,
+      "title": "Исследование механики движения мячей",
+      "year": 2016,
+      "kind": "Исследование",
+      "cover": "archive-media/remote/articles/ec8dc7f2c521d8cdb38d.jpg",
+      "link": "archive-media/publications/mechanics-of-elastic-and-solid-balls.pdf",
+      "available": true
+    },
+    {
+      "id": 2,
+      "title": "Температура и методы её измерения",
+      "year": 2017,
+      "kind": "Исследование",
+      "cover": "archive-media/remote/articles/037a5cf49878a685ed29.jpg",
+      "link": "archive-media/publications/methods-of-temperature-measuring.pdf",
+      "available": true
+    },
+    {
+      "id": 3,
+      "title": "Броуновское движение",
+      "year": 2018,
+      "kind": "Исследование",
+      "cover": "archive-media/remote/articles/add63a22f12ae0a8e8ee.jpg",
+      "link": "archive-media/publications/fractals-dla-brownian-motion.pdf",
+      "available": true
+    },
+    {
+      "id": 4,
+      "title": "Исследование индукционного метания цилиндрических проводников импульсным магнитным полем",
+      "year": 2018,
+      "kind": "Курсовая работа",
+      "cover": "archive-media/publications/covers/magnetic-acceleration.jpg",
+      "link": "archive-media/publications/magnetic-acceleration.pdf",
+      "available": true
+    },
+    {
+      "id": 5,
+      "title": "Измерение спектра квантовой эффективности полупроводникового фотокатода на основе арсенида галлия",
+      "year": 2019,
+      "kind": "Курсовая работа",
+      "cover": "archive-media/remote/articles/166359311246c3675ccd.jpg",
+      "link": "archive-media/publications/quantum-efficiency.pdf",
+      "available": true
+    },
+    {
+      "id": 6,
+      "title": "Разработка системы автоматизированного тестирования электроники электромагнитного калориметра детектора Belle II",
+      "year": 2020,
+      "kind": "Курсовая работа",
+      "cover": "archive-media/publications/covers/belle-ii-electronics-testing.jpg",
+      "link": "archive-media/publications/belle-ii-electronics-testing.pdf",
+      "available": true
+    },
+    {
+      "id": 7,
+      "title": "Ускорение алгоритма генерации русскоязычной речи",
+      "year": 2021,
+      "kind": "Выпускная квалификационная работа",
+      "cover": "archive-media/publications/covers/waveglow-acceleration.jpg",
+      "link": "archive-media/publications/waveglow-acceleration.pdf",
+      "available": true
+    }
+  ],
+  "authors": [
+    {
+      "id": 1,
+      "name": "Ivan Ilin",
+      "status": "",
+      "about": "Студент Физического Факультета Новосибирского Государственного Университета.\nДо поступления в НГУ 2 года учился в СУНЦ НГУ.\n8 раз участник Турнира Юных Физиков, дважды участник международного турнира.\n\nВ основном, занимаюсь физикой, математикой и программированием."
+    },
+    {
+      "id": 2,
+      "name": "Efrem Oshepkov",
+      "status": "Всем привет, я Ефрем!",
+      "about": ""
+    },
+    {
+      "id": 3,
+      "name": "Sonya Ilina",
+      "status": "",
+      "about": ""
+    },
+    {
+      "id": 4,
+      "name": "Mikhail Solodovnikov",
+      "status": "",
+      "about": ""
+    },
+    {
+      "id": 5,
+      "name": "Anna Ermakova",
+      "status": "Я - белка",
+      "about": "Физико-математическая школа имени М. А. Лаврентьева (СУНЦ НГУ)\nРусский, English, 汉语"
+    },
+    {
+      "id": 6,
+      "name": "Администратор сайта",
+      "status": "",
+      "about": ""
+    },
+    {
+      "id": 7,
+      "name": "Vlad Sandalov",
+      "status": "Пока только УКВ.",
+      "about": "Радиолюбитель г.Нижневартовск."
+    }
+  ],
+  "sourceSections": [
+    "Физика",
+    "Математика",
+    "Программирование",
+    "Весёлые истории",
+    "Природа",
+    "Путешествия",
+    "События",
+    "Наука"
+  ],
+  "categories": [
+    {
+      "name": "Математика",
+      "slug": "matematika",
+      "count": 1
+    },
+    {
+      "name": "Наука",
+      "slug": "nauka",
+      "count": 1
+    },
+    {
+      "name": "Природа",
+      "slug": "priroda",
+      "count": 1
+    },
+    {
+      "name": "Программирование",
+      "slug": "programmirovanie",
+      "count": 3
+    },
+    {
+      "name": "Проза",
+      "slug": "proza",
+      "count": 1
+    },
+    {
+      "name": "Прочее",
+      "slug": "prochee",
+      "count": 1
+    },
+    {
+      "name": "События",
+      "slug": "sobytiya",
+      "count": 1
+    },
+    {
+      "name": "Физика",
+      "slug": "fizika",
+      "count": 8
+    },
+    {
+      "name": "Физика/Математика",
+      "slug": "fizika-matematika",
+      "count": 1
+    }
+  ]
+}

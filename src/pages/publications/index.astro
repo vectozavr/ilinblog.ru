@@ -1,0 +1,64 @@
+---
+import ArchiveNotice from '../../components/ArchiveNotice.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import legacyData from '../../data/legacy-site-data.json';
+import { mediaUrl } from '../../utils/archive';
+
+const publications = [...(legacyData.research ?? [])].sort(
+  (left, right) => right.year - left.year || right.id - left.id,
+);
+---
+
+<BaseLayout
+  title="Статьи и исследования"
+  description="Архив авторских статей, курсовых и исследовательских работ Ивана Ильина за 2016—2021 годы."
+>
+  <ArchiveNotice compact />
+  <section class="publications-page contained-page" aria-labelledby="publications-heading">
+    <header class="section-heading publications-page__heading">
+      <h1 id="publications-heading">Статьи и исследования</h1>
+      <p>Авторские работы, опубликованные до 2022 года.</p>
+    </header>
+
+    <div class="publication-grid">
+      {publications.map((item) => {
+        const cover = mediaUrl(item.cover);
+        const pdf = mediaUrl(item.link);
+        return (
+          <article class="publication-card" data-publication-year={item.year}>
+            {cover && pdf && (
+              <a
+                class="publication-card__cover"
+                href={pdf}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Открыть PDF: ${item.title}`}
+              >
+                <img
+                  src={cover}
+                  alt={`Обложка работы «${item.title}»`}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </a>
+            )}
+            <div class="publication-card__body">
+              <h2>{item.title}</h2>
+              <p>{item.kind} · {item.year}</p>
+              {item.available && pdf ? (
+                <a
+                  class="publication-card__link"
+                  href={pdf}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >Открыть PDF</a>
+              ) : (
+                <small>Файл не сохранился в исходном архиве</small>
+              )}
+            </div>
+          </article>
+        );
+      })}
+    </div>
+  </section>
+</BaseLayout>

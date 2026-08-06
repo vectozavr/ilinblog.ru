@@ -1,0 +1,71 @@
+---
+import 'katex/dist/katex.min.css';
+import '../styles/global.css';
+
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import { mediaUrl, withBase } from '../utils/archive';
+
+interface Props {
+  title: string;
+  description: string;
+  image?: string | null;
+  language?: 'ru' | 'en';
+  hero?: boolean;
+  canonicalPath?: string;
+  noindex?: boolean;
+}
+
+const {
+  title,
+  description,
+  image = 'archive-media/site/header.jpeg',
+  language = 'ru',
+  hero = false,
+  canonicalPath,
+  noindex: pageNoindex = false,
+} = Astro.props;
+
+const origin = Astro.site ?? new URL('https://ilinblog.ru');
+const canonical = new URL(canonicalPath === undefined ? Astro.url.pathname : withBase(canonicalPath), origin);
+const imagePath = mediaUrl(image);
+const ogImage = imagePath ? new URL(imagePath, origin) : undefined;
+const noindex = pageNoindex || import.meta.env.PUBLIC_ARCHIVE_NOINDEX !== 'false';
+const fullTitle = title === 'Ильин Блог' ? 'Ильин Блог — статический архив' : `${title} — Ильин Блог`;
+const andersFont = withBase('archive-media/site/fonts/Anders.ttf');
+---
+
+<!doctype html>
+<html lang={language}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow'} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/png" href={withBase('archive-media/site/pageicone-16x16.png')} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Ильин Блог" />
+    <meta property="og:locale" content={language === 'ru' ? 'ru_RU' : 'en_US'} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    {ogImage && <meta property="og:image" content={ogImage} />}
+    <meta name="twitter:card" content={ogImage ? 'summary_large_image' : 'summary'} />
+    <style is:inline set:html={`@font-face{font-family:'Anders';src:url('${andersFont}') format('truetype');font-display:swap;font-style:normal;font-weight:400;}`}></style>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">К основному содержимому</a>
+    <Header />
+    {hero && <Hero />}
+    <div class:list={['site-shell', { 'site-shell--with-hero': hero }]}>
+      <main id="main-content">
+        <slot />
+      </main>
+      <Footer />
+    </div>
+  </body>
+</html>

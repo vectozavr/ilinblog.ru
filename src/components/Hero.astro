@@ -1,0 +1,29 @@
+---
+import { withBase } from '../utils/archive';
+---
+
+<section
+  class="legacy-hero"
+  aria-labelledby="archive-title"
+  style={`--hero-poster: url("${withBase('archive-media/site/header.jpeg')}")`}
+>
+  <video
+    class="legacy-hero__video"
+    autoplay
+    muted
+    loop
+    playsinline
+    preload="metadata"
+    poster={withBase('archive-media/site/header.jpeg')}
+    aria-hidden="true"
+  >
+    <source src={withBase('archive-media/site/video/header.webm')} type="video/webm" />
+    <source src={withBase('archive-media/site/video/header.mp4')} type="video/mp4" />
+  </video>
+  <div class="legacy-hero__shade"></div>
+  <div class="legacy-hero__copy">
+    <p>2017—2022</p>
+    <h1 id="archive-title">Ильин Блог</h1>
+    <span>Архив моих научно-популярных статей до 2022 года</span>
+  </div>
+</section>

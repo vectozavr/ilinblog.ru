@@ -1,0 +1,17 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { withBase } from '../utils/archive';
+---
+
+<BaseLayout
+  title="Страница не найдена"
+  description="Запрошенная страница отсутствует в архиве «Ильин Блога»."
+  canonicalPath=""
+  noindex
+>
+  <section class="about-page">
+    <h1>Страница не найдена</h1>
+    <p>Возможно, этот материал не сохранился в исходной базе или адрес был изменён.</p>
+    <p><a href={withBase()}>Перейти к списку сохранившихся статей</a></p>
+  </section>
+</BaseLayout>

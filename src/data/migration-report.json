@@ -1,0 +1,174 @@
+{
+  "source": "../u0411128_default.sql",
+  "articlesFound": 22,
+  "publishedArticles": 21,
+  "migratedArticles": 18,
+  "excludedPublishedArticles": [
+    {
+      "id": 61,
+      "title": "Упрощённая версия лог. Элемента исключающее ИЛИ-НЕ (полусумматор инверсный).",
+      "authorId": 7,
+      "author": "Vlad Sandalov",
+      "reason": "Author excluded from the public archive at the site owner request"
+    },
+    {
+      "id": 64,
+      "title": "Секретная статья",
+      "authorId": 6,
+      "author": "Администратор сайта",
+      "reason": "Article excluded from the public archive at the site owner request"
+    },
+    {
+      "id": 66,
+      "title": "Бестрансформаторный умножитель - почему о нём забыли 30 лет назад?",
+      "authorId": 7,
+      "author": "Vlad Sandalov",
+      "reason": "Author excluded from the public archive at the site owner request"
+    }
+  ],
+  "omittedDrafts": [
+    {
+      "id": 65,
+      "title": "Академия вектозавров"
+    }
+  ],
+  "viewRowsFound": 385574,
+  "publishedHistoricalViews": 334915,
+  "orphanViewRows": 45921,
+  "generatedSlugs": {
+    "9": "rossiya",
+    "10": "sneg-sneg",
+    "24": "informatsiya-o-ilinblog-kak-stat-avtorom",
+    "29": "pochemu-na-vraschayuschemsya-spinere-my-vidim-tsvety",
+    "32": "kak-podbrosit-butylku-tak-chtoby-ona-prizemlilas-na-dno-water-bottle-flipp-challenge",
+    "38": "fraktaly-dla-klastery-i-sluchainye-bluzhdaniya",
+    "40": "neironnye-seti-machine-learning-1",
+    "44": "petlevoi-mayatnik-chislennoe-modelirovanie-tyuf-looping-pendulum",
+    "46": "opisanie-dvizheniya-zhestkogo-shara-kompyuternaya-simulyatsiya-1",
+    "47": "kak-delayutsya-krasivye-tsvetnye-grafiki-i-diagrammy",
+    "49": "pishem-shuter-ot-pervogo-litsa-v-konsoli-kak-rabotaet-psevdo-3d-grafika-v-igrah-1",
+    "50": "kak-rabotaet-kalkulyator-sozdaem-svoyu-vychislitelnuyu-mashinu-1",
+    "53": "kak-rabotayut-lazery-vozmozhno-li-sdelat-lazer-toni-starka",
+    "54": "iypt-ili-turnir-yunyh-fizikov-2020-novye-zadachi-dlya-yunyh-issledovatelei",
+    "58": "saxon-bowl-iypt-2020-analytical-solution-from-ilinblog-saksonskaya-miska",
+    "59": "kak-rabotaet-kalkulyator-sozdaem-svoyu-vychislitelnuyu-mashinu-2",
+    "60": "zakon-elektromagnitnoi-induktsii-zakon-faradeya",
+    "63": "kak-ya-napisal-onlain-shuter-na-c-za-nedelyu"
+  },
+  "publicationSource": "../publications",
+  "publicationPdfs": [
+    {
+      "id": 1,
+      "title": "Исследование механики движения мячей",
+      "year": 2016,
+      "source": "IVAN_ILIN_Mechanics_of_ellastic_and_solid_balls.pdf",
+      "destination": "archive-media/publications/mechanics-of-elastic-and-solid-balls.pdf",
+      "cover": null,
+      "recoveredLegacyPath": "public/pdf/I. E. ILIN - Mechanics of ellastic and solid balls.pdf"
+    },
+    {
+      "id": 2,
+      "title": "Температура и методы её измерения",
+      "year": 2017,
+      "source": "IVAN_ILIN_Methods_of_temperature_measuring.pdf",
+      "destination": "archive-media/publications/methods-of-temperature-measuring.pdf",
+      "cover": null,
+      "recoveredLegacyPath": "public/pdf/I. E. ILIN - Methods of temperature measuring.pdf"
+    },
+    {
+      "id": 3,
+      "title": "Броуновское движение",
+      "year": 2018,
+      "source": "IVAN_ILIN_Fractals_DLA_Brounian_motion.pdf",
+      "destination": "archive-media/publications/fractals-dla-brownian-motion.pdf",
+      "cover": null,
+      "recoveredLegacyPath": "public/pdf/I. E. ILIN - Fractals, DLA and brounian motion.pdf"
+    },
+    {
+      "id": 4,
+      "title": "Исследование индукционного метания цилиндрических проводников импульсным магнитным полем",
+      "year": 2018,
+      "source": "IVAN_ILIN_magnetic_acceleration.pdf",
+      "destination": "archive-media/publications/magnetic-acceleration.pdf",
+      "cover": "archive-media/publications/covers/magnetic-acceleration.jpg",
+      "recoveredLegacyPath": "public/pdf/I.E.ILIN_magnetic_acceleration.pdf"
+    },
+    {
+      "id": 5,
+      "title": "Измерение спектра квантовой эффективности полупроводникового фотокатода на основе арсенида галлия",
+      "year": 2019,
+      "source": "IVAN_ILIN_quantum_efficency.pdf",
+      "destination": "archive-media/publications/quantum-efficiency.pdf",
+      "cover": null,
+      "recoveredLegacyPath": "public/pdf/I.E.ILIN_quantum_efficency.pdf"
+    },
+    {
+      "id": 6,
+      "title": "Разработка системы автоматизированного тестирования электроники электромагнитного калориметра детектора Belle II",
+      "year": 2020,
+      "source": "IVAN_ILIN_Budker_Institute_of_Nuclear_Physics.pdf",
+      "destination": "archive-media/publications/belle-ii-electronics-testing.pdf",
+      "cover": "archive-media/publications/covers/belle-ii-electronics-testing.jpg",
+      "recoveredLegacyPath": null
+    },
+    {
+      "id": 7,
+      "title": "Ускорение алгоритма генерации русскоязычной речи",
+      "year": 2021,
+      "source": "IVAN_ILIN_WaveGlow_acceleration.pdf",
+      "destination": "archive-media/publications/waveglow-acceleration.pdf",
+      "cover": "archive-media/publications/covers/waveglow-acceleration.jpg",
+      "recoveredLegacyPath": null
+    }
+  ],
+  "missingPdfs": [
+    "public/pdf/IYPT_2020_Problems.pdf"
+  ],
+  "missingAvatars": [
+    "public/img/users_avatars/kbtpAsXmFN.jpg",
+    "public/img/users_avatars/dFzd5ZUv-r.jpg",
+    "public/img/users_avatars/7dbPZZTYxV.jpg",
+    "public/img/users_avatars/UTAPfmK9le.jpg",
+    "public/img/users_avatars/IdALYnmx4f.jpg"
+  ],
+  "remoteMedia": {
+    "discovered": 199,
+    "captured": 188,
+    "unresolved": [
+      "https://pp.userapi.com/c851436/v851436376/8dd8d/BKY5eSJhlzc.jpg",
+      "https://pp.userapi.com/c851436/v851436376/8ddea/nx1pYfuo80g.jpg",
+      "https://pp.userapi.com/c851436/v851436376/8dd84/_iZclWzvEhM.jpg",
+      "https://pp.userapi.com/c851436/v851436376/8dde3/GvQGAUzuDug.jpg",
+      "https://pp.userapi.com/c851436/v851436376/8de12/6ti9kvBSgKk.jpg",
+      "https://pp.userapi.com/c851436/v851436376/8de20/7kBY41KcXQY.jpg",
+      "https://pp.userapi.com/c851436/v851436376/8de27/-3iQ7ZLrKHY.jpg",
+      "https://pp.userapi.com/c851436/v851436376/8de35/nMzCk5nykFQ.jpg",
+      "https://sun9-66.userapi.com/c854524/v854524404/1fedc6/XXsy6v_BXeg.jpg",
+      "https://sun9-50.userapi.com/c854524/v854524404/1fee92/QLOSo3DPpb4.jpg",
+      "https://sun9-71.userapi.com/c855424/v855424579/184177/Y6CQVyszo6s.jpg"
+    ],
+    "failures": [],
+    "documentedSubstitutions": [
+      {
+        "from": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/60/WeierstrassFunction.svg/795px-WeierstrassFunction.svg.png",
+        "to": "https://upload.wikimedia.org/wikipedia/commons/6/60/WeierstrassFunction.svg"
+      },
+      {
+        "from": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/KochFlake.svg/362px-KochFlake.svg.png",
+        "to": "https://upload.wikimedia.org/wikipedia/commons/d/d9/KochFlake.svg"
+      }
+    ]
+  },
+  "intentionallyExcluded": [
+    "published articles by Vlad Sandalov (legacy IDs 61 and 66)",
+    "“Секретная статья” (legacy ID 64)",
+    "English bio, legacy status, social-network, course-promotion and work-history blocks from the primary author profile",
+    "obsolete i@ilinblog.ru email references",
+    "comments",
+    "credentials and sessions",
+    "raw IP/referrer view logs",
+    "admin/editor functionality",
+    "advertising and analytics",
+    "dynamic view counter"
+  ]
+}

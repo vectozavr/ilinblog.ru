@@ -1,0 +1,66 @@
+---
+import { render } from 'astro:content';
+
+import ArchiveNotice from '../../components/ArchiveNotice.astro';
+import ArticleMeta from '../../components/ArticleMeta.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { mediaUrl, withBase } from '../../utils/archive';
+import {
+  getPublishedArticles,
+  type ArticleEntry,
+} from '../../utils/articles';
+
+export async function getStaticPaths() {
+  const articles = await getPublishedArticles();
+  return articles.map((article) => ({
+    params: { slug: article.data.slug },
+    props: { article },
+  }));
+}
+
+interface Props {
+  article: ArticleEntry;
+}
+
+const { article } = Astro.props;
+const { Content } = await render(article);
+const cover = mediaUrl(article.data.previewImage);
+---
+
+<BaseLayout
+  title={article.data.title}
+  description={article.data.description}
+  image={article.data.previewImage}
+  language={article.data.language}
+>
+  <ArchiveNotice />
+  <article class="article-page">
+    <header class="article-page__header">
+      <a class="article-page__back" href={withBase()}>← Ко всем статьям</a>
+      <h1>{article.data.title}</h1>
+      <ArticleMeta
+        author={article.data.author}
+        category={article.data.category}
+        categorySlug={article.data.categorySlug}
+        publishedAt={article.data.publishedAt}
+        legacyPublishedAt={article.data.legacyPublishedAt}
+        historicalViews={article.data.historicalViews}
+        preserveLegacyDate
+      />
+    </header>
+
+    <div class="article-body" lang={article.data.language}>
+      {cover && (
+        <a class="article-cover" href={cover} target="_blank" rel="noreferrer">
+          <img src={cover} alt="" decoding="async" />
+        </a>
+      )}
+      <Content />
+    </div>
+
+    <footer class="article-page__footer">
+      <a href={withBase()}>← Вернуться к архиву</a>
+      <span>Оригинальный адрес: <code>{article.data.originalUrl}</code></span>
+    </footer>
+  </article>
+</BaseLayout>

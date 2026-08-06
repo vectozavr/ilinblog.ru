@@ -1,0 +1,48 @@
+---
+import ArchiveNotice from '../../components/ArchiveNotice.astro';
+import ArticleCard from '../../components/ArticleCard.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { formatArticleCount } from '../../utils/archive';
+import {
+  getCategories,
+  getPublishedArticles,
+  type ArchiveCategory,
+  type ArticleEntry,
+} from '../../utils/articles';
+
+export async function getStaticPaths() {
+  const articles = await getPublishedArticles();
+  const categories = getCategories(articles);
+
+  return categories.map((category) => ({
+    params: { slug: category.slug },
+    props: {
+      category,
+      articles: articles.filter((article) => article.data.categorySlug === category.slug),
+    },
+  }));
+}
+
+interface Props {
+  category: ArchiveCategory;
+  articles: ArticleEntry[];
+}
+
+const { category, articles } = Astro.props;
+---
+
+<BaseLayout
+  title={category.name}
+  description={`Архивные статьи «Ильин Блога» в категории «${category.name}».`}
+>
+  <ArchiveNotice compact />
+  <section class="archive-main contained-page" aria-labelledby="category-heading">
+    <header class="section-heading">
+      <h1 id="category-heading">{category.name}</h1>
+      <p>{formatArticleCount(category.count)}</p>
+    </header>
+    <div class="article-list">
+      {articles.map((article) => <ArticleCard article={article} />)}
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,15 @@
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "ilinblog-redirect",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-08-06",
+  "compatibility_flags": ["nodejs_compat"],
+  "routes": [
+    { "pattern": "ilinblog.ru/*", "zone_name": "ilinblog.ru" },
+    { "pattern": "www.ilinblog.ru/*", "zone_name": "ilinblog.ru" }
+  ],
+  "observability": {
+    "enabled": true,
+    "head_sampling_rate": 1
+  }
+}

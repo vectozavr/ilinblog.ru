@@ -1,0 +1,31 @@
+---
+import ArchiveNotice from '../../components/ArchiveNotice.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { formatArticleCount, withBase } from '../../utils/archive';
+import { getCategories, getPublishedArticles } from '../../utils/articles';
+
+const articles = await getPublishedArticles();
+const categories = getCategories(articles);
+---
+
+<BaseLayout
+  title="Категории"
+  description="Все категории статей статического архива «Ильин Блога»."
+>
+  <ArchiveNotice compact />
+  <section class="about-page contained-page category-index" aria-labelledby="category-index-heading">
+    <h1 id="category-index-heading">Категории</h1>
+    <p>Все сохранившиеся разделы старого «Ильин Блога».</p>
+
+    <ul class="category-directory">
+      {categories.map((category) => (
+        <li>
+          <a href={withBase(`category/${category.slug}/`)}>
+            <span>{category.name}</span>
+            <small>{formatArticleCount(category.count)}</small>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+</BaseLayout>

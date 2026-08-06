@@ -1,0 +1,56 @@
+---
+import ArchiveNotice from '../../components/ArchiveNotice.astro';
+import { mainSiteUrl } from '../../config/site';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import legacyData from '../../data/legacy-site-data.json';
+import { formatViews } from '../../utils/archive';
+import { getCategories, getPublishedArticles } from '../../utils/articles';
+
+const articles = await getPublishedArticles();
+const categories = getCategories(articles);
+const totalViews = articles.reduce((sum, article) => sum + article.data.historicalViews, 0);
+const primaryAuthor = legacyData.authors.find((author) => author.id === 1);
+const yearRange = `${articles.at(-1)?.data.publishedAt.getUTCFullYear() ?? 2017}—${articles[0]?.data.publishedAt.getUTCFullYear() ?? 2022}`;
+---
+
+<BaseLayout
+  title="Об архиве"
+  description="История старого сайта «Ильин Блог» и пояснение к его статической архивной версии."
+>
+  <ArchiveNotice compact />
+  <article class="about-page contained-page">
+    <h1>Об «Ильин Блоге»</h1>
+    <p>
+      «Ильин Блог» был русскоязычным сайтом с материалами о физике,
+      математике, программировании, схемотехнике и научных исследованиях.
+      Эта страница добавлена при реставрации; в старой версии её роль выполнял
+      профиль автора.
+    </p>
+
+    <div class="about-stats" aria-label="Статистика архива">
+      <div><strong>{articles.length}</strong><span>публикаций</span></div>
+      <div><strong>{categories.length}</strong><span>категорий</span></div>
+      <div><strong>{formatViews(totalViews)}</strong><span>исторических просмотров</span></div>
+    </div>
+
+    <h2>Что сохранено</h2>
+    <p>
+      В архив перенесены все публичные статьи из дампа базы за {yearRange} годы,
+      их исходные даты, категории, авторы, иллюстрации, видео, формулы, код и
+      число просмотров на момент последнего дампа. Тексты не обновлялись и не
+      проходили редакторскую правку.
+    </p>
+
+    {primaryAuthor && (
+      <section class="historical-profile">
+        <h2>Историческая справка автора (до 2022)</h2>
+        <h3>{primaryAuthor.name}</h3>
+        {primaryAuthor.status && <p>{primaryAuthor.status}</p>}
+        {primaryAuthor.about && <p>{primaryAuthor.about}</p>}
+        <p class="historical-profile__current">
+          Информация обо мне с 2022 года по настоящее время — на <a href={mainSiteUrl}>ivanilin.org</a>.
+        </p>
+      </section>
+    )}
+  </article>
+</BaseLayout>

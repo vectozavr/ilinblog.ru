@@ -1,0 +1,21 @@
+---
+import ArchiveNotice from '../components/ArchiveNotice.astro';
+import ArticleCard from '../components/ArticleCard.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getPublishedArticles } from '../utils/articles';
+
+const articles = await getPublishedArticles();
+---
+
+<BaseLayout
+  title="Ильин Блог"
+  description="Статический архив старого сайта «Ильин Блог»: оригинальные статьи о физике, математике, программировании и науке."
+  hero
+>
+  <ArchiveNotice />
+  <section class="archive-main contained-page" aria-label="Архив статей">
+    <div class="article-list">
+      {articles.map((article) => <ArticleCard article={article} />)}
+    </div>
+  </section>
+</BaseLayout>

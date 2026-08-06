@@ -1,0 +1,36 @@
+---
+import type { ArticleEntry } from '../utils/articles';
+import { mediaUrl, withBase } from '../utils/archive';
+import ArticleMeta from './ArticleMeta.astro';
+
+interface Props {
+  article: ArticleEntry;
+}
+
+const { article } = Astro.props;
+const image = mediaUrl(article.data.previewImage);
+const articleUrl = withBase(`articles/${article.data.slug}/`);
+---
+
+<article class="article-card">
+  <a class="article-card__media" href={articleUrl} tabindex="-1" aria-hidden="true">
+    {image ? (
+      <img src={image} alt="" loading="lazy" decoding="async" />
+    ) : (
+      <span class="article-card__placeholder">ilinblog</span>
+    )}
+  </a>
+
+  <div class="article-card__content">
+    <h2><a href={articleUrl}>{article.data.title}</a></h2>
+    <p>{article.data.description}</p>
+    <a class="read-more" href={articleUrl}>Читать далее</a>
+    <ArticleMeta
+      author={article.data.author}
+      category={article.data.category}
+      categorySlug={article.data.categorySlug}
+      publishedAt={article.data.publishedAt}
+      historicalViews={article.data.historicalViews}
+    />
+  </div>
+</article>
